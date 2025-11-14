@@ -47,9 +47,10 @@ nav:
     - Data Classes and Sealed Classes: kotlin/Kotlin Data Classes and Sealed Classes.md
     - Extension Functions and Null Safety: kotlin/Kotlin Extension Functions and Null Safety.md
 
-# Plugins (we'll add more as we explore)
+# Plugins
 plugins:
   - search
+  - roamlinks
 
 # Markdown extensions
 markdown_extensions:

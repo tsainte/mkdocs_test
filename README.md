@@ -46,13 +46,24 @@ The markdown files in this vault use several Obsidian-specific features:
 
 This project will test and document various MkDocs plugins that can help render Obsidian vaults:
 
-- **mkdocs-obsidian-plugin**: Direct Obsidian support (if available)
-- **mkdocs-macros-plugin**: For processing Obsidian links
-- **mkdocs-git-revision-date-plugin**: Show last modified dates
-- **mkdocs-mermaid2-plugin**: Render Mermaid diagrams
-- **mkdocs-material**: Beautiful Material Design theme
-- **mkdocs-roamlinks-plugin**: Convert Roam/Obsidian-style links
-- **mkdocs-awesome-pages-plugin**: Enhanced navigation
+### ✅ Already Explored
+
+- **mkdocs-material**: Beautiful Material Design theme - **✅ IN USE** - Currently configured as the main theme with light/dark mode support
+- **Mermaid support**: **✅ CONFIGURED** - Using `pymdownx.superfences` extension for Mermaid diagram rendering (alternative to `mkdocs-mermaid2-plugin`)
+
+### 🎯 Next to Try (Priority Order)
+
+1. **mkdocs-roamlinks-plugin**: Convert Roam/Obsidian-style links - **🔴 HIGH PRIORITY** - Essential for converting `[[Page Name]]` wiki-links to proper MkDocs links. This directly addresses one of our main goals.
+
+2. **mkdocs-git-revision-date-plugin**: Show last modified dates - **🟡 MEDIUM PRIORITY** - Useful for showing when content was last updated, helpful for digital gardens.
+
+3. **mkdocs-awesome-pages-plugin**: Enhanced navigation - **🟡 MEDIUM PRIORITY** - Can auto-generate navigation from file structure, reducing manual configuration.
+
+4. **mkdocs-macros-plugin**: For processing Obsidian links - **🟢 LOW PRIORITY** - Alternative approach to link processing, may be redundant if roamlinks-plugin works well.
+
+5. **mkdocs-obsidian-plugin**: Direct Obsidian support - **🟢 LOW PRIORITY** - If available, could provide comprehensive Obsidian feature support.
+
+6. **mkdocs-mermaid2-plugin**: Render Mermaid diagrams - **🟢 LOW PRIORITY** - Alternative to current `pymdownx.superfences` approach, may not be necessary.
 
 ## Getting Started
 

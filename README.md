@@ -13,20 +13,24 @@ This project contains a sample Obsidian vault with markdown files about programm
 ## Project Structure
 
 ```
-content/
-├── index.md                    # Main entry point
-├── swift/                      # Swift programming language notes
-│   ├── Swift Variables and Types.md
-│   ├── Swift Functions and Closures.md
-│   ├── Swift Classes and Structures.md
-│   ├── Swift Protocols and Extensions.md
-│   └── Clean Architecture on iOS.md
-└── kotlin/                     # Kotlin programming language notes
-    ├── Kotlin Variables and Types.md
-    ├── Kotlin Functions and Lambdas.md
-    ├── Kotlin Classes and Objects.md
-    ├── Kotlin Data Classes and Sealed Classes.md
-    └── Kotlin Extension Functions and Null Safety.md
+.
+├── mkdocs.yml                  # MkDocs configuration file
+├── pyproject.toml              # Python project dependencies (uv)
+├── content/                    # Obsidian vault content (docs_dir)
+│   ├── index.md                # Main entry point
+│   ├── swift/                  # Swift programming language notes
+│   │   ├── Swift Variables and Types.md
+│   │   ├── Swift Functions and Closures.md
+│   │   ├── Swift Classes and Structures.md
+│   │   ├── Swift Protocols and Extensions.md
+│   │   └── Clean Architecture on iOS.md
+│   └── kotlin/                 # Kotlin programming language notes
+│       ├── Kotlin Variables and Types.md
+│       ├── Kotlin Functions and Lambdas.md
+│       ├── Kotlin Classes and Objects.md
+│       ├── Kotlin Data Classes and Sealed Classes.md
+│       └── Kotlin Extension Functions and Null Safety.md
+└── README.md                   # This file
 ```
 
 ## Obsidian Features to Support
@@ -55,25 +59,37 @@ This project will test and document various MkDocs plugins that can help render 
 ### Prerequisites
 
 - Python 3.7+
-- pip (Python package manager)
+- [uv](https://github.com/astral-sh/uv) (Modern Python package manager)
 
 ### Installation
 
-1. Install MkDocs and Material theme:
+1. Install uv (if not already installed):
 ```bash
-pip install mkdocs mkdocs-material
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-2. (Optional) Install additional plugins as needed:
+2. Initialize the project (creates `pyproject.toml`):
 ```bash
-pip install mkdocs-roamlinks-plugin mkdocs-git-revision-date-plugin
+uv init
 ```
+
+3. Add MkDocs and Material theme:
+```bash
+uv add mkdocs mkdocs-material
+```
+
+4. (Optional) Add additional plugins as needed:
+```bash
+uv add mkdocs-roamlinks-plugin mkdocs-git-revision-date-plugin
+```
+
+Note: `uv` automatically creates and manages the virtual environment. You can run commands with `uv run` without activating the environment manually.
 
 ### Development
 
 1. Start the development server:
 ```bash
-mkdocs serve
+uv run mkdocs serve
 ```
 
 2. Open your browser to `http://127.0.0.1:8000`
@@ -82,16 +98,28 @@ mkdocs serve
 
 Build the static site:
 ```bash
-mkdocs build
+uv run mkdocs build
 ```
 
 The site will be generated in the `site/` directory.
 
+## Configuration
+
+The project includes a `mkdocs.yml` configuration file that:
+
+- Sets the `docs_dir` to `content/` (where our Obsidian vault files are located)
+- Configures the Material theme with light/dark mode support
+- Sets up navigation structure for Swift and Kotlin sections
+- Enables useful Material theme features (tabs, sections, search, etc.)
+- Includes markdown extensions for code highlighting, Mermaid diagrams, and more
+
+See the [MkDocs documentation](https://www.mkdocs.org/getting-started/) for more details on configuration options.
+
 ## Goals
 
-- [ ] Set up basic MkDocs configuration
+- [x] Set up basic MkDocs configuration
+- [x] Configure navigation structure
 - [ ] Convert Obsidian wiki-links to MkDocs-compatible links
-- [ ] Configure navigation structure
 - [ ] Test and document useful plugins
 - [ ] Deploy to cloud hosting (GitHub Pages, Netlify, etc.)
 - [ ] Document the complete workflow

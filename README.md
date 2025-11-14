@@ -115,6 +115,41 @@ The project includes a `mkdocs.yml` configuration file that:
 
 See the [MkDocs documentation](https://www.mkdocs.org/getting-started/) for more details on configuration options.
 
+## Plugins and Extensions
+
+This project uses various MkDocs plugins and markdown extensions to enhance functionality. Below is a description of each:
+
+### Plugins
+
+| Plugin | Description |
+|--------|-------------|
+| `search` | Built-in search functionality that indexes all pages and provides full-text search with instant results and highlighting |
+
+### Markdown Extensions
+
+| Extension | Description |
+|-----------|-------------|
+| `pymdownx.highlight` | Enhanced code block syntax highlighting with support for line numbers and anchors. The `anchor_linenums: true` option makes line numbers clickable for sharing specific lines. |
+| `pymdownx.inlinehilite` | Enables inline code syntax highlighting using backticks, e.g., `` `python print("hello")` `` |
+| `pymdownx.superfences` | Extended fenced code blocks with support for custom fences. Configured to support Mermaid diagrams with ` ```mermaid ` blocks. |
+| `pymdownx.tabbed` | Creates tabbed content blocks, allowing you to organize related content into tabs. The `alternate_style: true` provides a cleaner visual appearance. |
+| `admonition` | Adds support for callout/admonition blocks (notes, warnings, tips, etc.) using syntax like `!!! note "Title"` or `!!! warning`. |
+| `pymdownx.details` | Creates collapsible details/summary blocks (like HTML `<details>`), useful for hiding optional or advanced content. |
+| `attr_list` | Allows adding HTML attributes to markdown elements using `{: .class #id}` syntax, enabling custom styling and CSS classes. |
+| `md_in_html` | Allows markdown syntax to be used inside HTML blocks, providing more flexibility when mixing HTML and markdown. |
+
+### Material Theme Features
+
+| Feature | Description |
+|---------|-------------|
+| `navigation.tabs` | Displays top-level navigation items as tabs in the header for easier navigation. |
+| `navigation.sections` | Groups navigation items into collapsible sections in the sidebar. |
+| `navigation.expand` | Allows navigation sections to be expanded/collapsed in the sidebar. |
+| `navigation.top` | Adds a "Back to top" button for long pages. |
+| `search.suggest` | Provides search suggestions as you type in the search box. |
+| `search.highlight` | Highlights search terms in the search results and on the page. |
+| `content.code.annotate` | Adds annotations and copy buttons to code blocks for better code presentation. |
+
 ## Goals
 
 - [x] Set up basic MkDocs configuration

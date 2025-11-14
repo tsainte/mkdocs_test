@@ -50,7 +50,7 @@ nav:
 # Plugins
 plugins:
   - search
-  - roamlinks
+  - obsidian-bridge
 
 # Markdown extensions
 markdown_extensions:
@@ -68,6 +68,8 @@ markdown_extensions:
   - pymdownx.details
   - attr_list
   - md_in_html
+  - obsidian_media_mkdocs  # Embed YouTube videos and media files
+  - obsidian_callouts  # Support Obsidian-style callouts
 
 # Extra configuration
 extra:

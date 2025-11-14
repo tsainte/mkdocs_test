@@ -50,7 +50,9 @@ This project will test and document various MkDocs plugins that can help render 
 
 - **mkdocs-material**: Beautiful Material Design theme - **✅ IN USE** - Currently configured as the main theme with light/dark mode support
 - **Mermaid support**: **✅ CONFIGURED** - Using `pymdownx.superfences` extension for Mermaid diagram rendering (alternative to `mkdocs-mermaid2-plugin`)
-- **mkdocs-roamlinks-plugin**: Convert Roam/Obsidian-style links - **✅ IN USE** - Successfully converts `[[Page Name]]` wiki-links to proper MkDocs links. Tested and working! Converts links like `[[Swift Variables and Types]]` to proper HTML links automatically.
+- **mkdocs-obsidian-bridge**: Comprehensive Obsidian support - **✅ IN USE** - Handles Obsidian wiki-links (`[[Page Name]]`), auto-expands incomplete paths, and detects invalid links. Replaces `mkdocs-roamlinks-plugin` with better path resolution.
+- **obsidian_media_mkdocs**: Media embedding extension - **✅ IN USE** - Automatically embeds YouTube videos from standard YouTube URLs without requiring special syntax. Works with standard `![title](youtube.com/watch?v=...)` format, keeping Obsidian vaults unchanged.
+- **obsidian_callouts**: Obsidian callout support - **✅ IN USE** - Renders Obsidian-style callouts (`> [!tip]`, `> [!warning]`, etc.) as styled admonitions.
 
 ### 🎯 Next to Try (Priority Order)
 
@@ -58,11 +60,9 @@ This project will test and document various MkDocs plugins that can help render 
 
 2. **mkdocs-awesome-pages-plugin**: Enhanced navigation - **🟡 MEDIUM PRIORITY** - Can auto-generate navigation from file structure, reducing manual configuration.
 
-3. **mkdocs-macros-plugin**: For processing Obsidian links - **🟢 LOW PRIORITY** - Alternative approach to link processing, may be redundant if roamlinks-plugin works well.
+3. **mkdocs-macros-plugin**: For processing Obsidian links - **🟢 LOW PRIORITY** - Alternative approach to link processing, may be redundant since we're using obsidian-bridge.
 
-4. **mkdocs-obsidian-plugin**: Direct Obsidian support - **🟢 LOW PRIORITY** - If available, could provide comprehensive Obsidian feature support.
-
-5. **mkdocs-mermaid2-plugin**: Render Mermaid diagrams - **🟢 LOW PRIORITY** - Alternative to current `pymdownx.superfences` approach, may not be necessary.
+4. **mkdocs-mermaid2-plugin**: Render Mermaid diagrams - **🟢 LOW PRIORITY** - Alternative to current `pymdownx.superfences` approach, may not be necessary.
 
 ## Getting Started
 
@@ -134,7 +134,7 @@ This project uses various MkDocs plugins and markdown extensions to enhance func
 | Plugin | Description |
 |--------|-------------|
 | `search` | Built-in search functionality that indexes all pages and provides full-text search with instant results and highlighting |
-| `roamlinks` | Converts Obsidian/Roam-style wiki-links (`[[Page Name]]`) to proper MkDocs markdown links. Automatically resolves page names to their file paths, making it easy to migrate Obsidian vaults to MkDocs. |
+| `obsidian-bridge` | Comprehensive Obsidian support plugin. Converts `[[Page Name]]` wiki-links to proper MkDocs links, auto-expands incomplete paths (like Obsidian does), resolves shortest paths when multiple matches exist, and marks invalid links for styling. Better than `roamlinks` plugin for Obsidian vaults. |
 
 ### Markdown Extensions
 
@@ -148,6 +148,8 @@ This project uses various MkDocs plugins and markdown extensions to enhance func
 | `pymdownx.details` | Creates collapsible details/summary blocks (like HTML `<details>`), useful for hiding optional or advanced content. |
 | `attr_list` | Allows adding HTML attributes to markdown elements using `{: .class #id}` syntax, enabling custom styling and CSS classes. |
 | `md_in_html` | Allows markdown syntax to be used inside HTML blocks, providing more flexibility when mixing HTML and markdown. |
+| `obsidian_media_mkdocs` | Automatically embeds YouTube videos, Vimeo videos, and local media files from standard URLs. Works with regular markdown image syntax `![title](youtube.com/watch?v=...)` without requiring special syntax, keeping Obsidian vaults compatible. |
+| `obsidian_callouts` | Renders Obsidian-style callouts (`> [!tip]`, `> [!warning]`, `> [!note]`, etc.) as styled admonition blocks. Maintains Obsidian syntax compatibility. |
 
 ### Material Theme Features
 
@@ -166,6 +168,7 @@ This project uses various MkDocs plugins and markdown extensions to enhance func
 - [x] Set up basic MkDocs configuration
 - [x] Configure navigation structure
 - [x] Convert Obsidian wiki-links to MkDocs-compatible links
+- [x] Embed YouTube videos without changing Obsidian vault syntax
 - [ ] Test and document useful plugins
 - [ ] Deploy to cloud hosting (GitHub Pages, Netlify, etc.)
 - [ ] Document the complete workflow
